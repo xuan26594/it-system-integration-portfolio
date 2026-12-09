@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio | IT System Integration</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #d98db2;
+      --pink-light: #f9eaf1;
+      --pink-dark: #a94e79;
+      --white: #ffffff;
+      --text: #37333a;
+      --muted: #817780;
+      --line: #f0dce6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fffafb;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--pink-dark);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-dark);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 95px 0 110px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      color: var(--pink-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 65px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: var(--pink-dark);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 30px;
+      background: var(--pink);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--pink-dark);
+      transform: translateY(-3px);
+    }
+
+    .hero-card {
+      background: var(--pink-light);
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      border: 1px solid var(--line);
+    }
+
+    .hero-card .symbol {
+      font-size: 75px;
+      color: var(--pink-dark);
+      margin-bottom: 15px;
+    }
+
+    .hero-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card p {
+      font-size: 13px;
+      margin: auto;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 75px 0;
+    }
+
+    .section-label {
+      color: var(--pink-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      margin-bottom: 35px;
+    }
+
+    .about {
+      background: var(--pink-light);
+    }
+
+    .about-text {
+      max-width: 760px;
+      color: #685e65;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+    }
+
+    .skill-card h3 {
+      color: var(--pink-dark);
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* PROJECTS */
+    .projects {
+      background: var(--pink-light);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px #d98db220;
+    }
+
+    .project-number {
+      color: var(--pink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .project-card h3 {
+      margin: 12px 0;
+      font-size: 19px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .tag {
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 11px;
+    }
+
+    .project-link {
+      color: var(--pink-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* WORKFLOW */
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .step {
+      padding: 22px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+
+    .step span {
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    .step h3 {
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+      background: var(--pink-light);
+    }
+
+    .contact p {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media(max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 0;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 11px;
+      }
+
+      .skills-grid,
+      .project-grid,
+      .workflow {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <nav>
+      <a href="#" class="logo">♡ Hoang Kim Xuan Portfolio</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <div class="eyebrow">WELCOME TO MY PORTFOLIO</div>
+
+        <h1>Hello, I'm <span>Hoang Kim Xuan</span>.</h1>
+
+        <h3>IT System Integration Officer</h3>
+
+        <p>
+          Bridging business requirements and technology solutions.
+          Interested in system integration, data management,
+          business analysis and process improvement.
+        </p>
+
+        <a href="#projects" class="btn">Explore My Projects →</a>
+      </div>
+
+      <div class="hero-card">
+        <div class="symbol">✿</div>
+        <h3>Think logically.</h3>
+        <h3>Integrate smartly.</h3>
+        <p>Turning business needs into practical technology solutions.</p>
+      </div>
+    </header>
+
+  </div>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-label">01 / ABOUT ME</div>
+      <h2 class="section-title">A little about me</h2>
+
+      <p class="about-text">
+        I am an aspiring IT System Integration Officer with an
+        interest in system administration, business analysis,
+        data mapping and software solutions.
+        I enjoy understanding how systems communicate,
+        identifying problems and documenting technical processes.
+        My goal is to develop practical skills in SQL,
+        system analysis and integration project management.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-label">02 / TECHNICAL EXPERTISE</div>
+      <h2 class="section-title">My Skills</h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <h3>Database & Data</h3>
+          <p>SQL queries, data validation, data mapping,
+          Excel and database fundamentals.</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>System Analysis</h3>
+          <p>Business requirements, Retail use-case diagrams,
+          workflow analysis and process mapping.</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>System Integration</h3>
+          <p>API fundamentals, data exchange,
+          integration concepts and system testing.</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>Documentation</h3>
+          <p>Technical documentation, user guides,
+          system specifications and reporting.</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>IT Support</h3>
+          <p>Troubleshooting, incident tracking,
+          user support and problem analysis.</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>Project Management</h3>
+          <p>Task tracking, requirement coordination,
+          project planning and communication.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-label">03 / SELECTED WORK</div>
+      <h2 class="section-title">Featured Projects</h2>
+
+      <div class="project-grid">
+
+        <div class="project-card">
+          <div class="project-number">PROJECT 01</div>
+          <h3>Database Management System</h3>
+          <p>
+            Design a sample database, define relationships,
+            write SQL queries and validate business data.
+          </p>
+          <div class="tags">
+            <span class="tag">SQL</span>
+            <span class="tag">ERD</span>
+            <span class="tag">Database</span>
+          </div>
+          <a class="project-link" href="#">
+            View Project →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-number">PROJECT 02</div>
+          <h3>System Integration Workflow</h3>
+          <p>
+            Document a sample integration between an
+            e-commerce platform and an inventory system.
+          </p>
+          <div class="tags">
+            <span class="tag">API</span>
+            <span class="tag">Data Mapping</span>
+            <span class="tag">Workflow</span>
+          </div>
+          <a class="project-link" href="#">
+            View Project →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-number">PROJECT 03</div>
+          <h3>IT Incident Management</h3>
+          <p>
+            Create an incident tracking process,
+            classify system errors and document resolutions.
+          </p>
+          <div class="tags">
+            <span class="tag">IT Support</span>
+            <span class="tag">Excel</span>
+            <span class="tag">Documentation</span>
+          </div>
+          <a class="project-link" href="#">
+            View Project →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-number">PROJECT 04</div>
+          <h3>Business Requirement Analysis</h3>
+          <p>
+            Analyze a sample business process and create
+            use-case, activity and data-flow diagrams.
+          </p>
+          <div class="tags">
+            <span class="tag">Business Analysis</span>
+            <span class="tag">UML</span>
+            <span class="tag">Documentation</span>
+          </div>
+          <a class="project-link" href="#">
+            View Project →
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-label">04 / MY APPROACH</div>
+      <h2 class="section-title">How I Work</h2>
+
+      <div class="workflow">
+        <div class="step">
+          <span>01</span>
+          <h3>Understand Requirements</h3>
+        </div>
+
+        <div class="step">
+          <span>02</span>
+          <h3>Analyze Business Process</h3>
+        </div>
+
+        <div class="step">
+          <span>03</span>
+          <h3>Design System Solution</h3>
+        </div>
+
+        <div class="step">
+          <span>04</span>
+          <h3>Map Data & Integrate</h3>
+        </div>
+
+        <div class="step">
+          <span>05</span>
+          <h3>Test & Troubleshoot</h3>
+        </div>
+
+        <div class="step">
+          <span>06</span>
+          <h3>Document & Improve</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-label">05 / GET IN TOUCH</div>
+      <h2 class="section-title">Let's Connect ♡</h2>
+      <p>
+        I am open to opportunities in IT System Integration.
+        Let's connect and create something meaningful.
+      </p>
+
+      <a href="mailto:xuan.hoang@aeon.com.vn" class="btn">
+        Contact Me →
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    Designed with ♡ by Hoang Kim Xuan | IT Portfolio 2026
+  </footer>
+
+</body>
+</html>
