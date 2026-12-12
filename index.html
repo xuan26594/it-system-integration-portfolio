@@ -1,12 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio | IT System Integration</title>
+  <meta name="description" content="Hoang Kim Xuan's portfolio - IT System Integration Officer">
+  <title>Hoang Kim Xuan | Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -18,6 +19,9 @@
       --text: #37333a;
       --muted: #817780;
       --line: #f0dce6;
+      --magenta: #c64b91;
+      --magenta-light: #f3c9df;
+      --pink-glow: #f8e2ee;
     }
 
     * {
@@ -34,6 +38,10 @@
       line-height: 1.7;
     }
 
+    body.viewer-open {
+      overflow: hidden;
+    }
+
     a {
       text-decoration: none;
       color: inherit;
@@ -44,11 +52,12 @@
       margin: auto;
     }
 
-    /* NAVBAR */
+    /* NAVIGATION */
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 24px;
       padding: 24px 0;
     }
 
@@ -57,13 +66,20 @@
       font-size: 22px;
       color: var(--pink-dark);
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
-      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 18px;
       font-size: 13px;
       color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
@@ -98,6 +114,10 @@
       color: var(--pink-dark);
     }
 
+    .hero h3 {
+      margin-bottom: 10px;
+    }
+
     .hero p {
       color: var(--muted);
       max-width: 520px;
@@ -107,11 +127,13 @@
     .btn {
       display: inline-block;
       padding: 12px 24px;
+      border: 0;
       border-radius: 30px;
       background: var(--pink);
       color: white;
       font-size: 13px;
       font-weight: 700;
+      cursor: pointer;
       transition: 0.3s;
     }
 
@@ -145,9 +167,10 @@
       margin: auto;
     }
 
-    /* SECTIONS */
+    /* GENERAL SECTIONS */
     section {
       padding: 75px 0;
+      scroll-margin-top: 20px;
     }
 
     .section-label {
@@ -173,6 +196,159 @@
       color: #685e65;
     }
 
+    /* JOURNEY TIMELINE */
+    .journey {
+      background: #fffafb;
+      overflow: hidden;
+    }
+
+    .journey-subtitle,
+    .achievement-subtitle {
+      color: var(--muted);
+      margin-top: -20px;
+      margin-bottom: 55px;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 24px;
+      padding: 30px 0 0;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 38px;
+      left: 7%;
+      width: 86%;
+      height: 3px;
+      border-radius: 10px;
+      background: linear-gradient(
+        to right,
+        var(--pink-dark),
+        var(--pink),
+        var(--magenta-light),
+        var(--magenta)
+      );
+    }
+
+    .timeline-item {
+      position: relative;
+      min-width: 0;
+      text-align: center;
+      padding: 60px 8px 0;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      transition: transform 0.3s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      background: #fffafb;
+      border: 6px solid var(--pink);
+      border-radius: 50%;
+      box-shadow: 0 0 0 8px var(--pink-glow);
+      transition: background 0.3s ease, border-color 0.3s ease,
+                  box-shadow 0.3s ease, transform 0.3s ease;
+      z-index: 2;
+    }
+
+    .timeline-item:hover .timeline-dot,
+    .timeline-item.active .timeline-dot {
+      background: var(--magenta);
+      border-color: var(--magenta);
+      box-shadow: 0 0 0 9px var(--pink-glow), 0 0 18px #c64b9140;
+      transform: translateX(-50%) scale(1.22);
+    }
+
+    .timeline-date {
+      color: var(--pink-dark);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .timeline-item h3 {
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+
+    .timeline-role {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .timeline-item:focus-visible {
+      outline: 2px solid var(--pink-dark);
+      outline-offset: 5px;
+      border-radius: 8px;
+    }
+
+    .timeline-detail {
+      display: none;
+      margin: 35px auto 0;
+      max-width: 850px;
+      padding: 25px 30px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--magenta);
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff7fb, var(--pink-light));
+      box-shadow: 0 10px 28px #d98db21a;
+    }
+
+    .timeline-detail.show {
+      display: block;
+      animation: journeyFade 0.45s ease both;
+    }
+
+    .timeline-detail h3 {
+      color: var(--pink-dark);
+      margin-bottom: 8px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .timeline-detail p {
+      color: #685e65;
+    }
+
+    .journey-tasks {
+      margin: 10px 0 0 18px;
+      color: #685e65;
+      font-size: 13px;
+    }
+
+    .journey-tasks li {
+      padding-left: 3px;
+      margin: 3px 0;
+    }
+
+    @keyframes journeyFade {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     /* SKILLS */
     .skills-grid {
       display: grid;
@@ -196,6 +372,11 @@
     .skill-card p {
       color: var(--muted);
       font-size: 13px;
+    }
+
+    .skill-card a {
+      color: var(--pink-dark);
+      text-decoration: underline;
     }
 
     /* PROJECTS */
@@ -283,6 +464,117 @@
       margin-top: 8px;
     }
 
+    /* ACHIEVEMENTS */
+    .achievement {
+      background: var(--pink-light);
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .achievement-card {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: white;
+      border: 1px solid var(--line);
+      cursor: zoom-in;
+    }
+
+    .achievement-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .achievement-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .achievement-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px;
+      color: white;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+      pointer-events: none;
+    }
+
+    .achievement-overlay h3 {
+      font-size: 17px;
+    }
+
+    .achievement-overlay p {
+      font-size: 12px;
+    }
+
+    /* IMAGE LIGHTBOX */
+    .image-viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(25, 20, 30, 0.94);
+      align-items: center;
+      justify-content: center;
+      padding: 70px 20px 30px;
+    }
+
+    .image-viewer.show {
+      display: flex;
+    }
+
+    .viewer-content {
+      max-width: 90%;
+      max-height: 85vh;
+      text-align: center;
+    }
+
+    .viewer-content img {
+      display: block;
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+
+    .viewer-caption {
+      color: white;
+      margin-top: 12px;
+    }
+
+    .viewer-controls {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .viewer-btn {
+      border: none;
+      background: var(--pink);
+      color: white;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .viewer-btn:hover {
+      background: var(--pink-dark);
+    }
+
     /* CONTACT */
     .contact {
       text-align: center;
@@ -294,6 +586,13 @@
       margin-bottom: 25px;
     }
 
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     footer {
       text-align: center;
       padding: 25px;
@@ -301,40 +600,114 @@
       font-size: 12px;
     }
 
-    @media(max-width: 768px) {
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        gap: 30px;
+      }
+
+      .timeline {
+        gap: 8px;
+      }
+
+      .timeline-item {
+        padding-left: 3px;
+        padding-right: 3px;
+      }
+
+      .timeline-item h3 {
+        font-size: 14px;
+      }
+
+      .timeline-date,
+      .timeline-role {
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 768px) {
       .hero {
         grid-template-columns: 1fr;
         padding: 60px 0;
       }
 
-      .nav-links {
-        gap: 12px;
-        font-size: 11px;
-      }
-
       .skills-grid,
       .project-grid,
-      .workflow {
+      .workflow,
+      .achievement-grid {
         grid-template-columns: 1fr;
       }
 
       .section-title {
         font-size: 29px;
       }
+
+      .timeline {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 10px 0 10px 35px;
+      }
+
+      .timeline::before {
+        top: 15px;
+        bottom: 15px;
+        left: 10px;
+        width: 3px;
+        height: auto;
+        background: linear-gradient(to bottom, var(--pink-dark), var(--pink), var(--magenta-light));
+      }
+
+      .timeline-item {
+        min-height: 85px;
+        text-align: left;
+        padding: 0 0 0 25px;
+      }
+
+      .timeline-dot {
+        top: 5px;
+        left: -25px;
+      }
+
+      .achievement-card {
+        height: 240px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links {
+        gap: 10px 14px;
+        font-size: 12px;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .viewer-controls {
+        top: 12px;
+        right: 12px;
+      }
     }
   </style>
 </head>
 
 <body>
-
   <div class="container">
-
-    <nav>
-      <a href="#" class="logo"> Hoang Kim Xuan Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="#" class="logo">Hoang Kim Xuan Portfolio</a>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#journey">Journey</a>
-        <a href="#skills">Technical skills</a>
+        <a href="#skills">Technical Skills</a>
         <a href="#projects">Projects</a>
         <a href="#achievement">Achievement</a>
         <a href="#contact">Contact</a>
@@ -344,246 +717,432 @@
     <header class="hero">
       <div>
         <div class="eyebrow">WELCOME TO MY PORTFOLIO</div>
-
         <h1>Hello, I'm <span>Hoang Kim Xuan</span>.</h1>
-
         <h3>IT System Integration Officer</h3>
-        <p> I love organizing product data, 
-          making sure everything syncs smoothly across platforms, 
-          and helping teams keep digital content accurate and easy to navigate.
+        <p>
+          I love organizing product data, making sure everything syncs smoothly
+          across platforms, and helping teams keep digital content accurate
+          and easy to navigate.
         </p>
-
         <a href="#projects" class="btn">Explore My Projects →</a>
       </div>
 
       <div class="hero-card">
-        <div class="symbol">✿</div>
-          <h3>Agile Mindset</h3>
-        <h3>Logically</h3>
-        <h3>Structured thinker</h3>
-        <p>Detail-oriented and flexible in evolving data structures.
-        Making sure product content and systems work together smoothly.</p>
+        <div class="symbol" aria-hidden="true">✿</div>
+        <h3>Agile Mindset</h3>
+        <h3>Logical Thinking</h3>
+        <h3>Structured Thinker</h3>
+        <p>
+          Detail-oriented and flexible in evolving data structures.
+          Making sure product content and systems work together smoothly.
+        </p>
       </div>
     </header>
-
   </div>
 
+  <!-- ABOUT -->
   <section class="about" id="about">
     <div class="container">
       <div class="section-label">01 / ABOUT ME</div>
       <h2 class="section-title">A little about me</h2>
-
       <p class="about-text">
-        Supporting system integration projects,
-        analyzing technical requirements, managing data structures,
-        and coordinating with different teams to ensure smooth data
-        exchange between systems.
-        I enjoy understanding how systems communicate,
-        identifying problems, and documenting technical processes.
-        My goal is to develop practical skills in SQL,
-        system analysis, and integration project management.
-        I am detail-oriented, adaptable, and flexible when working with data structures. 
-        I am always willing to learn new technologies and improve my technical skills.
+        Supporting system integration projects, analyzing technical requirements,
+        managing data structures, and coordinating with different teams to ensure
+        smooth data exchange between systems. I enjoy understanding how systems
+        communicate, identifying problems, and documenting technical processes.
+        My goal is to develop practical skills in SQL, system analysis, and
+        integration project management. I am detail-oriented, adaptable, and
+        flexible when working with data structures. I am always willing to learn
+        new technologies and improve my technical skills.
       </p>
-      
     </div>
   </section>
 
+  <!-- JOURNEY -->
+  <section class="journey" id="journey">
+    <div class="container">
+      <div class="section-label">02 / JOURNEY</div>
+      <h2 class="section-title">My Journey.</h2>
+      <p class="journey-subtitle">
+        Select a career stage to explore responsibilities and experience.
+      </p>
+
+      <div class="timeline" aria-label="Career timeline">
+        <button class="timeline-item active" type="button" aria-pressed="true" data-journey="0">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-date">01/2017 – 06/2017</div>
+          <h3>Kiss Wedding</h3>
+          <p class="timeline-role">Wedding Planner Assistant</p>
+        </button>
+
+        <button class="timeline-item" type="button" aria-pressed="false" data-journey="1">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-date">11/2018 – 05/2019</div>
+          <h3>TIKI</h3>
+          <p class="timeline-role">Content Editor</p>
+        </button>
+
+        <button class="timeline-item" type="button" aria-pressed="false" data-journey="2">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-date">09/2019 – Present</div>
+          <h3>Aeon Vietnam</h3>
+          <p class="timeline-role">Product and Assortment Planner · Full-time</p>
+        </button>
+      </div>
+
+      <div class="timeline-detail show" id="journey-detail" aria-live="polite">
+        <h3>Kiss Wedding Planner</h3>
+        <p class="timeline-role">Wedding Planner Assistant · Contract · 01/2017 – 06/2017</p>
+        <ul class="journey-tasks">
+          <li>Confirmed availability and secured dates with vendors and venues.</li>
+          <li>Arranged equipment and material rentals.</li>
+          <li>Assisted with event breakdown and putting everything away at the end of the day.</li>
+          <li>Ensured the couple and bridal party felt comfortable and confident.</li>
+          <li>Kept clients updated on the progress of their wedding planning.</li>
+          <li>Assisted and greeted guests on the day of the event.</li>
+          <li>Set up and detailed items including programs, chairs, tables and linens.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL SKILLS -->
   <section id="skills">
     <div class="container">
-      <div class="section-label">02 / TECHNICAL EXPERTISE</div>
+      <div class="section-label">03 / TECHNICAL EXPERTISE</div>
       <h2 class="section-title">My Skills</h2>
 
       <div class="skills-grid">
-
         <div class="skill-card">
-          <h3>Database & Data</h3>
-          <p>SQL queries, data mapping,
-          Excel and database fundamentals.
-          Window Powershell</p>
+          <h3>Database &amp; Data</h3>
+          <p>SQL queries, data mapping, Excel and database fundamentals. Windows PowerShell.</p>
         </div>
 
         <div class="skill-card">
           <h3>System Analysis</h3>
-          <p>Retail use-case diagrams,
-          workflow analysis and process mapping.</p>
+          <p>Retail use-case diagrams, workflow analysis and process mapping.</p>
         </div>
 
         <div class="skill-card">
           <h3>System Integration</h3>
-          <p>API fundamentals, data exchange,
-          integration concepts and system testing.</p>
+          <p>API fundamentals, data exchange, integration concepts and system testing.</p>
         </div>
 
         <div class="skill-card">
           <h3>Documentation</h3>
-          <p>Technical documentation, user guides,
-          system specifications and reporting.</p>
+          <p>Technical documentation, user guides, system specifications and reporting.</p>
         </div>
 
         <div class="skill-card">
-          <h3>AI fundamentals</h3>
-          <p>Prompt Engineering</p> 
-          <p>AI Workflow Integration / Automation</p>
+          <h3>AI Fundamentals</h3>
+          <p>Prompt Engineering and AI Workflow Integration / Automation.</p>
         </div>
 
         <div class="skill-card">
           <h3>Project Management</h3>
-          <p>Methodologies Agile/Scrum & Tools Jira, Notion, Kanban board.<a href="https://coursera.org/share/d75a393211a225af0b347bbca5be0db3" target="_blank">Agile Project Management</a></p>
+          <p>
+            Agile / Scrum methodologies and tools such as Jira, Notion and Kanban boards.
+            <a href="https://coursera.org/share/d75a393211a225af0b347bbca5be0db3" target="_blank" rel="noopener noreferrer">Agile Project Management certificate</a>.
+          </p>
         </div>
+      </div>
+    </div>
   </section>
 
+  <!-- PROJECTS -->
   <section class="projects" id="projects">
     <div class="container">
-      <div class="section-label">03 / SELECTED WORK</div>
+      <div class="section-label">04 / SELECTED WORK</div>
       <h2 class="section-title">Highlight Projects</h2>
 
       <div class="project-grid">
-
-        <div class="project-card">
+        <article class="project-card">
           <div class="project-number">PROJECT 01</div>
-          <h3>Product Database Management & QR Code Mapping</h3>
-          <p>
-            Design a sample database, define relationships,
-            write SQL queries, and validate business data.
-          </p>
+          <h3>Product Database Management &amp; QR Code Mapping</h3>
+          <p>Design a sample database, define relationships, write SQL queries, and validate business data.</p>
           <div class="tags">
             <span class="tag">SQL</span>
             <span class="tag">ERD</span>
             <span class="tag">Database</span>
           </div>
-          <a class="project-link" href="https://xuan26594.github.io/Project-01-product-database-QRCode/">
-            View Project →
-          </a>
-        </div>
+          <a class="project-link" href="https://xuan26594.github.io/Project-01-product-database-QRCode/" target="_blank" rel="noopener noreferrer">View Project →</a>
+        </article>
 
-        <div class="project-card">
+        <article class="project-card">
           <div class="project-number">PROJECT 02</div>
-          <h3>API & Integration Workflow</h3>
-          <p>
-            Document a sample integration API between an
-            e-commerce platform and a GRAB Mart
-          </p>
+          <h3>API &amp; Integration Workflow</h3>
+          <p>Document a sample integration API between an e-commerce platform and GRAB Mart.</p>
           <div class="tags">
             <span class="tag">API</span>
             <span class="tag">Data Mapping</span>
             <span class="tag">Workflow</span>
           </div>
-          <a class="project-link" href="https://xuan26594.github.io/Project-02-E-Commerce-Platform-x-Grab-Mart-API_Integration/">
-            View Project →
-          </a>
-        </div>
+          <a class="project-link" href="https://xuan26594.github.io/Project-02-E-Commerce-Platform-x-Grab-Mart-API_Integration/" target="_blank" rel="noopener noreferrer">View Project →</a>
+        </article>
 
-        <div class="project-card">
+        <article class="project-card">
           <div class="project-number">PROJECT 03</div>
           <h3>Content Taxonomy System</h3>
           <p>
-            Designed and implemented a website content classification system, organizing information into logical categories and hierarchies to improve content management, navigation, and overall user experience.
+            Designed and implemented a website content classification system,
+            organizing information into logical categories and hierarchies to
+            improve content management, navigation, and overall user experience.
           </p>
           <div class="tags">
             <span class="tag">Navigation Structure</span>
             <span class="tag">Taxonomy</span>
-            <span class="tag">Windows Powershell</span>
+            <span class="tag">Windows PowerShell</span>
             <span class="tag">Breadcrumbs</span>
           </div>
-          <a class="project-link" href="https://xuan26594.github.io/Project-03-Content-Taxonomy/">
-            View Project →
-          </a>
-        </div>
+          <a class="project-link" href="https://xuan26594.github.io/Project-03-Content-Taxonomy/" target="_blank" rel="noopener noreferrer">View Project →</a>
+        </article>
 
-        <div class="project-card">
+        <article class="project-card">
           <div class="project-number">PROJECT 04</div>
           <h3>Business Requirement Analysis</h3>
-          <p>
-            Analyze a sample business process and create
-            use-case, activity and data-flow diagrams.
-          </p>
+          <p>Analyze a sample business process and create use-case, activity and data-flow diagrams.</p>
           <div class="tags">
             <span class="tag">Business Analysis</span>
             <span class="tag">UML</span>
             <span class="tag">Documentation</span>
           </div>
-          <a class="project-link" href="#">
-            View Project →
-          </a>
-        </div>
-
+          <a class="project-link" href="#projects">Project details coming soon</a>
+        </article>
       </div>
     </div>
   </section>
 
-  <section>
+  <!-- WORKFLOW -->
+  <section id="workflow">
     <div class="container">
-      <div class="section-label">04 / MY APPROACH</div>
+      <div class="section-label">05 / MY APPROACH</div>
       <h2 class="section-title">How I Work</h2>
 
       <div class="workflow">
-        <div class="step">
-          <span>01</span>
-          <h3>Understand Requirements</h3>
-        </div>
-
-        <div class="step">
-          <span>02</span>
-          <h3>Analyze Business Process</h3>
-        </div>
-
-        <div class="step">
-          <span>03</span>
-          <h3>Design System Solution</h3>
-        </div>
-
-        <div class="step">
-          <span>04</span>
-          <h3>Map Data & Integrate</h3>
-        </div>
-
-        <div class="step">
-          <span>05</span>
-          <h3>Test & Troubleshoot</h3>
-        </div>
-
-        <div class="step">
-          <span>06</span>
-          <h3>Document & Improve</h3>
-        </div>
+        <div class="step"><span>01</span><h3>Understand Requirements</h3></div>
+        <div class="step"><span>02</span><h3>Analyze Business Process</h3></div>
+        <div class="step"><span>03</span><h3>Design System Solution</h3></div>
+        <div class="step"><span>04</span><h3>Map Data &amp; Integrate</h3></div>
+        <div class="step"><span>05</span><h3>Test &amp; Troubleshoot</h3></div>
+        <div class="step"><span>06</span><h3>Document &amp; Improve</h3></div>
       </div>
     </div>
   </section>
 
-  <section class="contact" id="contact">
-  <div class="container">
-    <div class="section-label">05 / GET IN TOUCH</div>
-    <h2 class="section-title">Let's Connect ✿</h2>
-    <p>
-      Love turning messy data and separate tools into smooth workflows.
-      Let's connect and create something meaningful.
-    </p>
+  <!-- ACHIEVEMENTS -->
+  <section class="achievement" id="achievement">
+    <div class="container">
+      <div class="section-label">06 / ACHIEVEMENTS</div>
+      <h2 class="section-title">My Achievements.</h2>
+      <p class="achievement-subtitle">
+        A collection of certificates, accomplishments and memorable milestones.
+      </p>
 
-    <div class="contact-links">
-          <a href="mailto:hixu4n@gmail.com.vn" class="btn">
-        Email Me →
-      </a>
+      <div class="achievement-grid">
+        <button class="achievement-card" type="button" data-image="assets/403217.pdf" data-caption="Achievement 01 – Professional Certificate">
+          <img src="images/achievement-1.jpg" alt="Retail Trainee 2 Certificate" loading="lazy">
+          <span class="achievement-overlay">
+            <strong>Achievement 01</strong>
+            <span>Professional Certificate</span>
+          </span>
+        </button>
 
-      <a href="https://zalo.me/0703858593" target="_blank" rel="noopener noreferrer" class="btn">
-  Phone/Zalo: 0703858593
-</a>
+        <button class="achievement-card" type="button" data-image="assets/Agile.pdf" data-caption="Achievement 02 – Course Completion">
+          <img src="images/achievement-2.jpg" alt="Agile Project Management" loading="lazy">
+          <span class="achievement-overlay">
+            <strong>Achievement 02</strong>
+            <span>Course Completion</span>
+          </span>
+        </button>
 
-     
-<a href="https://www.linkedin.com/in/kim-xuan-hoang/"
-   target="_blank"
-   rel="noopener noreferrer"
-   class="btn">
-    LinkedIn ↗
-</a>
+        <button class="achievement-card" type="button" data-image="images/achievement-3.jpg" data-caption="Achievement 03 – Project Achievement">
+          <img src="images/achievement-3.jpg" alt="Achievement 03 – Project Achievement" loading="lazy">
+          <span class="achievement-overlay">
+            <strong>Achievement 03</strong>
+            <span>Project Achievement</span>
+          </span>
+        </button>
 
+        <button class="achievement-card" type="button" data-image="images/achievement-4.jpg" data-caption="Achievement 04 – Personal Milestone">
+          <img src="images/achievement-4.jpg" alt="Achievement 04 – Personal Milestone" loading="lazy">
+          <span class="achievement-overlay">
+            <strong>Achievement 04</strong>
+            <span>Personal Milestone</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGE VIEWER -->
+  <div class="image-viewer" id="imageViewer" role="dialog" aria-modal="true" aria-label="Achievement image preview">
+    <div class="viewer-controls">
+      <button class="viewer-btn" type="button" id="zoomIn" aria-label="Zoom in">+</button>
+      <button class="viewer-btn" type="button" id="zoomOut" aria-label="Zoom out">−</button>
+      <button class="viewer-btn" type="button" id="closeViewer" aria-label="Close image">×</button>
+    </div>
+
+    <div class="viewer-content">
+      <img id="viewerImage" src="" alt="Achievement preview">
+      <p class="viewer-caption" id="viewerCaption"></p>
     </div>
   </div>
-</section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-label">07 / GET IN TOUCH</div>
+      <h2 class="section-title">Let's Connect ✿</h2>
+      <p>
+        Love turning messy data and separate tools into smooth workflows.
+        Let's connect and create something meaningful.
+      </p>
+
+      <div class="contact-links">
+        <a href="mailto:hixu4n@gmail.com.vn" class="btn">Email Me →</a>
+        <a href="https://zalo.me/0703858593" target="_blank" rel="noopener noreferrer" class="btn">Phone / Zalo: 0703858593</a>
+        <a href="https://www.linkedin.com/in/kim-xuan-hoang/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
 
   <footer>
     Designed by Hoang Kim Xuan | Portfolio 2026
   </footer>
 
+  <script>
+    /* CAREER TIMELINE */
+    const journeyData = [
+      {
+        title: "Kiss Wedding Planner",
+        role: "Wedding Planner Assistant · Contract · 01/2017 – 06/2017",
+        tasks: [
+            "Arranged equipment and material rentals.",
+          "Assisted with event breakdown and putting everything away at the end of the day.",
+          "Ensured the couple and bridal party felt comfortable and confident.",
+          "Kept clients updated on the progress of their wedding planning.",
+          "Assisted and greeted guests on the day of the event.",
+          "Set up and detailed items including programs, chairs, tables and linens."
+        ]
+      },
+      {
+        title: "TIKI",
+        role: "Content Editor · Full-time · 11/2018 – 05/2019",
+        tasks: [
+          "Wrote product descriptions for Books categories based on professional knowledge, online research, and supplier-provided information.",
+          "Worked directly with designers to create visuals that aligned with the content of the articles.",
+          "Collaborated directly with retouchers to finalize content-ready products for timely onsite publication."
+        ]
+      },
+      {
+        title: "Aeon Vietnam Co., Ltd",
+        role: "Product and Assortment Planner · Full-time · 09/2019 – Present",
+        tasks: [
+          "Researched information on FMCG products, electronics, and household products and uploaded it to the website.",
+          "Ensured product content was accurate and complied with the e-commerce platform’s guidelines and regulations.",
+          "Handled changes related to product information and policy information.",
+          "Listed products on CMS, website, Grab, and Shopee.",
+          "Optimized product pages using HTML structures, SEO keywords, and internal links.",
+          "Wrote blogs for FMCG products to create internal links for the website.",
+          "Set landing pages and promotion information on the website.",
+          "Planned promotion campaigns by timeline.",
+          "Listed items, created campaign groups, and checked product information, text, and photos.",
+          "Supported administration and training for interns."
+        ]
+      }
+    ];
+
+    const timelineButtons = document.querySelectorAll(".timeline-item");
+    const journeyDetail = document.getElementById("journey-detail");
+
+    timelineButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const index = Number(button.dataset.journey);
+        const selectedJourney = journeyData[index];
+
+        timelineButtons.forEach((item) => {
+          const isActive = item === button;
+          item.classList.toggle("active", isActive);
+          item.setAttribute("aria-pressed", String(isActive));
+        });
+
+        journeyDetail.classList.remove("show");
+
+        window.setTimeout(() => {
+          const taskItems = selectedJourney.tasks
+            .map((task) => `<li>${task}</li>`)
+            .join("");
+
+          journeyDetail.innerHTML = `
+            <h3>${selectedJourney.title}</h3>
+            <p class="timeline-role">${selectedJourney.role}</p>
+            <ul class="journey-tasks">${taskItems}</ul>
+          `;
+          journeyDetail.classList.add("show");
+        }, 90);
+      });
+    });
+
+    /* ACHIEVEMENT IMAGE LIGHTBOX */
+    const imageViewer = document.getElementById("imageViewer");
+    const viewerImage = document.getElementById("viewerImage");
+    const viewerCaption = document.getElementById("viewerCaption");
+    const achievementCards = document.querySelectorAll(".achievement-card");
+
+    let currentZoom = 1;
+
+    function updateZoom() {
+      viewerImage.style.transform = `scale(${currentZoom})`;
+    }
+
+    function openImage(imagePath, caption) {
+      currentZoom = 1;
+      viewerImage.src = imagePath;
+      viewerImage.alt = caption;
+      viewerCaption.textContent = caption;
+      updateZoom();
+
+      imageViewer.classList.add("show");
+      document.body.classList.add("viewer-open");
+      document.getElementById("closeViewer").focus();
+    }
+
+    function closeImage() {
+      imageViewer.classList.remove("show");
+      document.body.classList.remove("viewer-open");
+      viewerImage.src = "";
+      currentZoom = 1;
+    }
+
+    achievementCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        openImage(card.dataset.image, card.dataset.caption);
+      });
+    });
+
+    document.getElementById("zoomIn").addEventListener("click", () => {
+      currentZoom = Math.min(3, currentZoom + 0.2);
+      updateZoom();
+    });
+
+    document.getElementById("zoomOut").addEventListener("click", () => {
+      currentZoom = Math.max(0.5, currentZoom - 0.2);
+      updateZoom();
+    });
+
+    document.getElementById("closeViewer").addEventListener("click", closeImage);
+
+    imageViewer.addEventListener("click", (event) => {
+      if (event.target === imageViewer) {
+        closeImage();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && imageViewer.classList.contains("show")) {
+        closeImage();
+      }
+    });
+  </script>
 </body>
 </html>
